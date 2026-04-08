@@ -7,3 +7,5 @@ edition = "2024"
 tokio = { version = "1.51.0", features = ["full"] }
 sqlx = { version = "0.8.6", features = ["postgres"] }
 axum = "0.8.8"
+uuid = "1.23.0"
+chrono = "0.4.44"

@@ -5,7 +5,8 @@ edition = "2024"
 
 [dependencies]
 tokio = { version = "1.51.0", features = ["full"] }
-sqlx = { version = "0.8.6", features = ["postgres"] }
+sqlx = { version = "0.8.6", features = ["postgres", "runtime-tokio"] }
 axum = "0.8.8"
 uuid = "1.23.0"
 chrono = "0.4.44"
+anyhow = "1.0.102"

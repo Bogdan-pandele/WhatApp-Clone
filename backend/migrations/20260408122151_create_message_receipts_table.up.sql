@@ -4,7 +4,7 @@ CREATE TABLE message_receipts (
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
 
     status VARCHAR(50) NOT NULL,
-    updated_at TIMESTAMPZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     PRIMARY KEY (message_id, user_id)
 );

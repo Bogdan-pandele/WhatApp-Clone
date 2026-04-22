@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO message_receipts (message_id, user_id, status, updated_at)\n        SELECT m.id, $2, 'read', NOW()\n        FROM messages m\n        WHERE m.chat_id = $1 AND m.sender_id != $2\n        ON CONFLICT (message_id, user_id)\n        DO UPDATE SET \n        status = 'read', updated_at = NOW() WHERE message_receipts.status != 'read'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7e3ded47e5b260d78965cfe4cd213c9178186ac0fdec88ba2327c99d7c7e7a32"
+}

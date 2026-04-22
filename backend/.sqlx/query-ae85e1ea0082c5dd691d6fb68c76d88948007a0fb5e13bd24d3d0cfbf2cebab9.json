@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO chat_members (chat_id, user_id, role)\n            VALUES ($1, $2, $3) ON CONFLICT (chat_id, user_id)\n            DO UPDATE SET role = EXCLUDED.role\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ae85e1ea0082c5dd691d6fb68c76d88948007a0fb5e13bd24d3d0cfbf2cebab9"
+}

@@ -1,0 +1,42 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO chats (id, is_group, group_name) \n            VALUES ($1, $2, $3) \n            RETURNING id, is_group, group_name, created_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "is_group",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 2,
+        "name": "group_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Bool",
+        "Varchar"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "843266d5280b522b9a5adff381d5baa1ca181b22bdf9d85173f8ecd06a1ad7c7"
+}

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO contacts (user_id, contact_id, saved_name) \n            VALUES ($1, $2, $3) \n            ON CONFLICT(user_id, contact_id) \n            DO UPDATE SET saved_name = $3\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8583929bf659cdfdb107da55a4d5404dd716a2550600d9ff1c3fee63af741016"
+}

@@ -1,0 +1,76 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT \n            c.id as chat_id,\n            c.is_group,\n            c.group_name,\n            (SELECT u.profile_picture\n             FROM chat_members cm2\n             JOIN users u ON u.id = cm2.user_id\n             WHERE cm2.chat_id = c.id AND cm2.user_id != $1 AND NOT c.is_group\n             LIMIT 1) as other_user_picture,\n            (SELECT COALESCE(con.saved_name, u.name)\n             FROM chat_members cm2\n             JOIN users u ON u.id = cm2.user_id\n             LEFT JOIN contacts con ON con.contact_id = cm2.user_id AND con.user_id = $1\n             WHERE cm2.chat_id = c.id AND cm2.user_id != $1 AND NOT c.is_group\n             LIMIT 1) as other_user_name,\n            (SELECT m.sender_id\n             FROM messages m\n             WHERE m.chat_id = c.id\n             ORDER BY m.created_at DESC\n             LIMIT 1) as last_sender_id,\n            (SELECT \n                CASE \n                    WHEN m.sender_id = $1 THEN 'Me'\n                    ELSE COALESCE(con.saved_name, u.name)\n                END\n             FROM messages m\n             JOIN users u ON u.id = m.sender_id\n             LEFT JOIN contacts con ON con.contact_id = m.sender_id AND con.user_id = $1\n             WHERE m.chat_id = c.id\n             ORDER BY m.created_at DESC\n             LIMIT 1) as last_sender_name,\n            COALESCE((\n                SELECT CASE\n                    WHEN content != '' THEN content\n                    WHEN message_type = 'image' THEN 'Photo'\n                    WHEN message_type = 'video' THEN 'Video'\n                    ELSE ''\n                END\n                FROM messages\n                WHERE chat_id = c.id\n                ORDER BY created_at DESC\n                LIMIT 1\n            ), '') as \"last_message!\",\n            (SELECT created_at FROM messages\n             WHERE chat_id = c.id\n             ORDER BY created_at DESC\n             LIMIT 1) as last_message_at,\n            COALESCE((\n                SELECT COUNT(*) FROM messages m\n                WHERE m.chat_id = c.id\n                AND m.sender_id != $1\n                AND NOT EXISTS (\n                    SELECT 1 FROM message_receipts mr\n                    WHERE mr.message_id = m.id\n                    AND mr.user_id = $1\n                    AND mr.status = 'read'\n                )\n            ), 0) as \"unread_count!\"\n        FROM chats c\n        JOIN chat_members cm ON c.id = cm.chat_id\n        WHERE cm.user_id = $1\n        ORDER BY last_message_at DESC NULLS LAST",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "chat_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "is_group",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 2,
+        "name": "group_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "other_user_picture",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "other_user_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "last_sender_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "last_sender_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "last_message!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "last_message_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 9,
+        "name": "unread_count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "183dda883191acfa6331feea95e342dd4771e2dc7519a0f0d05133f1ea2dfbce"
+}

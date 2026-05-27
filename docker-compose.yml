@@ -22,13 +22,14 @@ services:
       - "8080:8080"
     develop:
       watch:
-        - action: sync+restart
+        - action: sync
           path: ./backend/src
           target: /app/src
         - action: rebuild
           path: ./backend/Cargo.toml
         - action: rebuild
           path: ./backend/Cargo.lock
+
   pgadmin:
     image: dpage/pgadmin4
     container_name: pgadmin

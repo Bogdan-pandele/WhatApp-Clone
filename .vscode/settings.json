@@ -1,0 +1,10 @@
+// {
+//     "rust-analyzer.cargo.extraEnv": {
+//         "SQLX_OFFLINE": "true"
+//     }
+// }
+{
+    "rust-analyzer.cargo.extraEnv": {
+        "DATABASE_URL": "postgres://postgres:password123@localhost:5432/whatsapp_clone"
+    }
+}

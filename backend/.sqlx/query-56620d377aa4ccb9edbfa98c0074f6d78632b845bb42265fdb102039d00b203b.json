@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO verification_codes (phone_number, code, expires_at) VALUES ($1, $2, NOW() + INTERVAL '10 minutes')\n        ON CONFLICT (phone_number) \n        DO UPDATE SET code = $2, expires_at = NOW() + INTERVAL '10 minutes'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "56620d377aa4ccb9edbfa98c0074f6d78632b845bb42265fdb102039d00b203b"
+}

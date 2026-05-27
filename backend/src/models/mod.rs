@@ -7,3 +7,4 @@ pub mod message_type;
 pub mod role;
 pub mod status;
 pub mod user;
+pub mod verification_code;

@@ -6,6 +6,10 @@ CREATE TABLE messages (
     sender_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
 
     content TEXT NOT NULL,
+    media_url VARCHAR,
     message_type VARCHAR(50) NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+
+    CONSTRAINT content_or_media_required
+    CHECK (TRIM(content) <> '' OR media_url IS NOT NULL)
 );
